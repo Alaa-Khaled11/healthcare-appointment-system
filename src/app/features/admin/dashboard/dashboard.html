@@ -1,0 +1,133 @@
+<div class="page-wrap">
+
+  <div class="page-header welcome-banner mb-4">
+    <div class="position-relative">
+      <span class="page-header-tag">
+        <i class="fa-solid fa-gauge-high"></i> Admin Panel
+      </span>
+      <h2 class="page-header-title">System Dashboard</h2>
+      <p class="page-header-sub">Complete overview of your healthcare platform.</p>
+    </div>
+    <div class="page-header-icon">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+  </div>
+
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Total Doctors"
+        [value]="stats.doctors"
+        icon="fa-solid fa-user-doctor"
+        colorClass="stat-blue">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Total Patients"
+        [value]="stats.patients"
+        icon="fa-solid fa-users"
+        colorClass="stat-green">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Appointments"
+        [value]="stats.appointments"
+        icon="fa-solid fa-calendar-days"
+        colorClass="stat-purple">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Pending"
+        [value]="stats.pending"
+        icon="fa-solid fa-clock"
+        colorClass="stat-mint">
+      </app-stat-card>
+    </div>
+  </div>
+
+  
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="status-card status-warning">
+        <div class="status-card-icon">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div>
+          <h3 class="status-num">{{ stats.pending }}</h3>
+          <p class="status-lbl">Pending Appointments</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="status-card status-success">
+        <div class="status-card-icon">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+          <h3 class="status-num">{{ stats.confirmed }}</h3>
+          <p class="status-lbl">Confirmed Appointments</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="status-card status-blue">
+        <div class="status-card-icon">
+          <i class="fa-solid fa-flag-checkered"></i>
+        </div>
+        <div>
+          <h3 class="status-num">{{ stats.completed }}</h3>
+          <p class="status-lbl">Completed Appointments</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-4">
+    <h5 class="section-card-title mb-4">
+      <i class="fa-solid fa-bolt"></i> Quick Management
+    </h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <a routerLink="/admin/doctors" class="quick-action-btn">
+          <div class="qa-icon" style="background:#dbeafe;color:#2563eb">
+            <i class="fa-solid fa-user-doctor"></i>
+          </div>
+          <div>
+            <div class="qa-title">Manage Doctors</div>
+            <div class="qa-sub">Add, edit or remove doctors</div>
+          </div>
+          <i class="fa-solid fa-chevron-right qa-arrow"></i>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a routerLink="/admin/patients" class="quick-action-btn">
+          <div class="qa-icon" style="background:#d1fae5;color:#059669">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div>
+            <div class="qa-title">Manage Patients</div>
+            <div class="qa-sub">View and deactivate patients</div>
+          </div>
+          <i class="fa-solid fa-chevron-right qa-arrow"></i>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a routerLink="/admin/appointments" class="quick-action-btn">
+          <div class="qa-icon" style="background:#ede9fe;color:#7c3aed">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <div>
+            <div class="qa-title">All Appointments</div>
+            <div class="qa-sub">View and manage all bookings</div>
+          </div>
+          <i class="fa-solid fa-chevron-right qa-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>

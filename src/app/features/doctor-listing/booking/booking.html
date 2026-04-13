@@ -1,0 +1,120 @@
+<div class="page-wrap">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <h2 class="page-title mb-4">Book Appointment</h2>
+
+      <div class="alert-modern alert-success mb-4" *ngIf="successMessage">
+        <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+      </div>
+
+      <div *ngIf="doctor">
+
+        <!-- Doctor Info -->
+        <div class="booking-doctor-card mb-4">
+          <div class="bdc-avatar">{{ doctor.name.charAt(0) }}</div>
+          <div class="bdc-info">
+            <h5 class="bdc-name">{{ doctor.name }}</h5>
+            <div class="bdc-meta">
+              <span>
+                <i class="fa-solid fa-stethoscope"></i>
+                {{ doctor.specialization }}
+              </span>
+              <span>
+                <i class="fa-solid fa-briefcase-medical"></i>
+                {{ doctor.experience }} yrs
+              </span>
+              <span>
+                <i class="fa-solid fa-star" style="color:#f59e0b"></i>
+                {{ doctor.rating }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+
+          <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+
+            <!-- Date -->
+            <div class="booking-section">
+              <div class="booking-section-title">
+                <i class="fa-regular fa-calendar"></i>
+                Select Date
+              </div>
+              <input type="date" class="form-control"
+                     formControlName="date">
+            </div>
+
+            <!-- Time Slots -->
+            <div class="booking-section">
+              <div class="booking-section-title">
+                <i class="fa-regular fa-clock"></i>
+                Select Time Slot
+              </div>
+
+              <div *ngIf="availableSlots.length === 0"
+                   class="empty-mini">
+                <i class="fa-solid fa-calendar-xmark"></i>
+                No available slots for this doctor.
+              </div>
+
+              <div class="slots-grid">
+                <button type="button"
+                        *ngFor="let slot of availableSlots"
+                        class="slot-btn"
+                        [class.slot-selected]="selectedSlot === slot"
+                        (click)="selectSlot(slot)">
+                  <i class="fa-regular fa-clock"></i>
+                  {{ slot.day }}
+                  <br>
+                  <span class="slot-time">
+                    {{ slot.startTime }} – {{ slot.endTime }}
+                  </span>
+                </button>
+              </div>
+
+              <div class="field-error mt-2"
+                   *ngIf="!selectedSlot && isSubmitting">
+                <i class="fa-solid fa-circle-xmark"></i>
+                Please select a time slot
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="booking-section">
+              <div class="booking-section-title">
+                <i class="fa-solid fa-note-sticky"></i>
+                Notes
+                <span class="optional-tag">Optional</span>
+              </div>
+              <textarea class="form-control" formControlName="notes"
+                        rows="3"
+                        placeholder="Describe your symptoms or reason for visit...">
+              </textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="booking-footer">
+              <div class="selected-slot-preview" *ngIf="selectedSlot">
+                <i class="fa-solid fa-circle-check" style="color:#10b981"></i>
+                <strong>{{ selectedSlot.day }}</strong>
+                {{ selectedSlot.startTime }} – {{ selectedSlot.endTime }}
+              </div>
+              <button type="submit" class="btn-confirm-booking"
+                      [disabled]="isSubmitting || !selectedSlot">
+                <i class="fa-solid"
+                   [class.fa-calendar-check]="!isSubmitting"
+                   [class.fa-circle-notch]="isSubmitting"
+                   [class.fa-spin]="isSubmitting"></i>
+                {{ isSubmitting ? 'Booking...' : 'Confirm Booking' }}
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

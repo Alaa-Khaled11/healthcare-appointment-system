@@ -1,0 +1,20 @@
+<div class="modal-overlay" *ngIf="visible" (click)="onCancel()">
+  <div class="modal-box confirm-dialog" (click)="$event.stopPropagation()">
+
+    <div class="dialog-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <h5 class="dialog-title">{{ title }}</h5>
+    <p class="dialog-msg">{{ message }}</p>
+
+    <div class="dialog-actions">
+      <button class="btn-dialog-cancel" (click)="onCancel()">
+        <i class="fa-solid fa-xmark"></i> {{ cancelText }}
+      </button>
+      <button class="btn-dialog-confirm" (click)="onConfirm()">
+        <i class="fa-solid fa-check"></i> {{ confirmText }}
+      </button>
+    </div>
+  </div>
+</div>

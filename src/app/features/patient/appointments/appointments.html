@@ -1,0 +1,195 @@
+<div class="page-wrap">
+
+  <div class="page-top mb-4">
+    <div>
+      <h2 class="page-title mb-1">My Appointments</h2>
+      <p class="text-muted small mb-0">
+        View and manage all your appointments.
+      </p>
+    </div>
+    <a routerLink="/doctors" class="btn-add-new">
+      <i class="fa-solid fa-plus"></i> Book New
+    </a>
+  </div>
+
+  <div class="alert-modern alert-success mb-4" *ngIf="successMessage">
+    <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs mb-4">
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'all'"
+            (click)="filterBy('all')">
+      <i class="fa-solid fa-list"></i> All
+      <span class="tab-count">{{ appointments.length }}</span>
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'pending'"
+            (click)="filterBy('pending')">
+      <i class="fa-solid fa-clock"></i> Pending
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'confirmed'"
+            (click)="filterBy('confirmed')">
+      <i class="fa-solid fa-circle-check"></i> Confirmed
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'completed'"
+            (click)="filterBy('completed')">
+      <i class="fa-solid fa-flag-checkered"></i> Completed
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'cancelled'"
+            (click)="filterBy('cancelled')">
+      <i class="fa-solid fa-xmark"></i> Cancelled
+    </button>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading">
+
+    <div class="empty-state" *ngIf="filteredAppointments.length === 0">
+      <i class="fa-solid fa-calendar-xmark"></i>
+      <p>No appointments found.</p>
+      <a routerLink="/doctors" class="btn-add-new">
+        Book your first appointment
+      </a>
+    </div>
+
+    <div class="data-card" *ngIf="filteredAppointments.length > 0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time Slot</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let apt of filteredAppointments">
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-xs">
+                    {{ (apt.doctorName || 'D').charAt(0) }}
+                  </div>
+                  <span style="font-weight:600;font-size:13px">
+                    {{ apt.doctorName || 'Doctor ' + apt.doctorId }}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <span class="table-date">
+                  <i class="fa-regular fa-calendar"></i>
+                  {{ apt.date | dateFormat }}
+                </span>
+              </td>
+              <td>
+                <span class="table-time">
+                  <i class="fa-regular fa-clock"></i>
+                  {{ apt.timeSlot }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="apt.status | statusBadge">
+                  {{ apt.status | titlecase }}
+                </span>
+              </td>
+              <td>
+                <span class="text-muted small">{{ apt.notes || '—' }}</span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button *ngIf="apt.status === 'pending' || apt.status === 'confirmed'"
+                          class="action-btn action-reschedule"
+                          (click)="openReschedule(apt)"
+                          title="Reschedule">
+                    <i class="fa-solid fa-calendar-pen"></i>
+                  </button>
+                  <button *ngIf="apt.status === 'pending' || apt.status === 'confirmed'"
+                          class="action-btn action-cancel"
+                          (click)="cancelAppointment(apt.id!)"
+                          title="Cancel">
+                    <i class="fa-solid fa-ban"></i>
+                  </button>
+                  <span *ngIf="apt.status === 'completed'"
+                        class="status-done">
+                    <i class="fa-solid fa-circle-check"></i> Done
+                  </span>
+                  <span *ngIf="apt.status === 'cancelled'"
+                        class="status-cancelled">
+                    <i class="fa-solid fa-circle-xmark"></i> Cancelled
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reschedule Modal -->
+  <div class="modal-overlay" *ngIf="showReschedule"
+       (click)="closeReschedule()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+      <div class="modal-header-custom">
+        <div class="modal-header-icon">
+          <i class="fa-solid fa-calendar-pen"></i>
+        </div>
+        <h5 class="modal-header-title">Reschedule Appointment</h5>
+        <button class="modal-close" (click)="closeReschedule()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body-custom">
+        <div class="field-group mb-3">
+          <label class="form-label">
+            <i class="fa-regular fa-calendar"></i> New Date
+          </label>
+          <input type="date" class="form-control" [(ngModel)]="newDate">
+        </div>
+
+        <div class="field-group">
+          <label class="form-label">
+            <i class="fa-regular fa-clock"></i> New Time Slot
+          </label>
+          <select class="form-select" [(ngModel)]="newTimeSlot">
+            <option value="">Select time slot...</option>
+            <option value="08:00 - 08:30">08:00 - 08:30</option>
+            <option value="08:30 - 09:00">08:30 - 09:00</option>
+            <option value="09:00 - 09:30">09:00 - 09:30</option>
+            <option value="09:30 - 10:00">09:30 - 10:00</option>
+            <option value="10:00 - 10:30">10:00 - 10:30</option>
+            <option value="10:30 - 11:00">10:30 - 11:00</option>
+            <option value="11:00 - 11:30">11:00 - 11:30</option>
+            <option value="13:00 - 13:30">13:00 - 13:30</option>
+            <option value="14:00 - 14:30">14:00 - 14:30</option>
+            <option value="14:30 - 15:00">14:30 - 15:00</option>
+            <option value="15:00 - 15:30">15:00 - 15:30</option>
+            <option value="16:00 - 16:30">16:00 - 16:30</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer-custom">
+        <button class="btn-modal-cancel" (click)="closeReschedule()">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+        <button class="btn-modal-confirm"
+                (click)="confirmReschedule()"
+                [disabled]="!newDate || !newTimeSlot">
+          <i class="fa-solid fa-check"></i> Confirm
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

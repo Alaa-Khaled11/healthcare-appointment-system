@@ -1,0 +1,59 @@
+.confirm-dialog { text-align: center; }
+
+.dialog-icon {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: #fef3c7;
+  color: #f59e0b;
+  font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+.dialog-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: .5rem;
+}
+
+.dialog-msg {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: .75rem;
+  justify-content: center;
+}
+
+.btn-dialog-cancel,
+.btn-dialog-confirm {
+  display: flex; align-items: center; gap: .4rem;
+  padding: .55rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all .18s;
+}
+
+.btn-dialog-cancel {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.btn-dialog-cancel:hover { background: #e2e8f0; }
+
+.btn-dialog-confirm {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  color: white;
+  box-shadow: 0 2px 8px rgba(239,68,68,.3);
+}
+.btn-dialog-confirm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(239,68,68,.4);
+}

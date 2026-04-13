@@ -1,0 +1,181 @@
+<div class="page-wrap">
+
+  <div class="page-top mb-4">
+    <div>
+      <h2 class="page-title mb-1">All Appointments</h2>
+      <p class="text-muted small mb-0">
+        Manage and track all bookings across the platform.
+      </p>
+    </div>
+  </div>
+
+  <div class="alert-modern alert-success mb-4" *ngIf="successMessage">
+    <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+  </div>
+
+  <!-- Filter Pills -->
+  <div class="row g-3 mb-4">
+    <div class="col">
+      <div class="filter-stat-pill"
+           [class.active]="activeFilter === 'all'"
+           (click)="filterBy('all')">
+        <span class="fsp-num">{{ stats.total }}</span>
+        <span class="fsp-lbl">All</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="filter-stat-pill fsp-warning"
+           [class.active]="activeFilter === 'pending'"
+           (click)="filterBy('pending')">
+        <span class="fsp-num">{{ stats.pending }}</span>
+        <span class="fsp-lbl">
+          <i class="fa-solid fa-clock"></i> Pending
+        </span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="filter-stat-pill fsp-blue"
+           [class.active]="activeFilter === 'confirmed'"
+           (click)="filterBy('confirmed')">
+        <span class="fsp-num">{{ stats.confirmed }}</span>
+        <span class="fsp-lbl">
+          <i class="fa-solid fa-circle-check"></i> Confirmed
+        </span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="filter-stat-pill fsp-green"
+           [class.active]="activeFilter === 'completed'"
+           (click)="filterBy('completed')">
+        <span class="fsp-num">{{ stats.completed }}</span>
+        <span class="fsp-lbl">
+          <i class="fa-solid fa-flag-checkered"></i> Completed
+        </span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="filter-stat-pill fsp-red"
+           [class.active]="activeFilter === 'cancelled'"
+           (click)="filterBy('cancelled')">
+        <span class="fsp-num">{{ stats.cancelled }}</span>
+        <span class="fsp-lbl">
+          <i class="fa-solid fa-xmark"></i> Cancelled
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar mb-4">
+    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+    <input type="text" class="search-input"
+           [(ngModel)]="searchText"
+           (input)="applyFilters()"
+           placeholder="Search by patient, doctor, or date...">
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading">
+
+    <div class="empty-state" *ngIf="filteredAppointments.length === 0">
+      <i class="fa-solid fa-calendar-xmark"></i>
+      <p>No appointments found.</p>
+    </div>
+
+    <div class="data-card" *ngIf="filteredAppointments.length > 0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time Slot</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let apt of filteredAppointments; let i = index">
+              <td class="text-muted">{{ i + 1 }}</td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-xs">
+                    {{ (apt.patientName || 'P').charAt(0) }}
+                  </div>
+                  <strong>
+                    {{ apt.patientName || 'Patient ' + apt.patientId }}
+                  </strong>
+                </div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-xs"
+                    style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">
+                    {{ (apt.doctorName || 'D').charAt(0) }}
+                  </div>
+                  {{ apt.doctorName || 'Doctor ' + apt.doctorId }}
+                </div>
+              </td>
+              <td>
+                <span class="table-date">
+                  <i class="fa-regular fa-calendar"></i>
+                  {{ apt.date | dateFormat }}
+                </span>
+              </td>
+              <td>
+                <span class="table-time">
+                  <i class="fa-regular fa-clock"></i>
+                  {{ apt.timeSlot }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="apt.status | statusBadge">
+                  {{ apt.status | titlecase }}
+                </span>
+              </td>
+              <td>
+                <span class="text-muted small">{{ apt.notes || '—' }}</span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button *ngIf="apt.status === 'pending'"
+                          class="action-btn action-confirm"
+                          (click)="updateStatus(apt.id!, 'confirmed')"
+                          title="Confirm">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  <button *ngIf="apt.status === 'confirmed'"
+                          class="action-btn action-complete"
+                          (click)="updateStatus(apt.id!, 'completed')"
+                          title="Complete">
+                    <i class="fa-solid fa-flag-checkered"></i>
+                  </button>
+                  <button *ngIf="apt.status !== 'cancelled' && apt.status !== 'completed'"
+                          class="action-btn action-cancel"
+                          (click)="updateStatus(apt.id!, 'cancelled')"
+                          title="Cancel">
+                    <i class="fa-solid fa-ban"></i>
+                  </button>
+                  <button class="action-btn action-delete"
+                          (click)="deleteAppointment(apt.id!)"
+                          title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        Showing <strong>{{ filteredAppointments.length }}</strong>
+        of <strong>{{ appointments.length }}</strong> appointments
+      </div>
+    </div>
+  </div>
+</div>

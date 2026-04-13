@@ -1,0 +1,122 @@
+<div class="page-wrap">
+
+  <div class="page-top mb-4">
+    <div>
+      <h2 class="page-title mb-1">Manage Patients</h2>
+      <p class="text-muted small mb-0">
+        View, activate, deactivate, or remove patients.
+      </p>
+    </div>
+  </div>
+
+  <div class="alert-modern alert-success mb-4" *ngIf="successMessage">
+    <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar mb-4">
+    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+    <input type="text" class="search-input"
+           [(ngModel)]="searchText"
+           (input)="searchPatients()"
+           placeholder="Search by name or email...">
+    <span class="search-count">
+      {{ filteredPatients.length }} / {{ patients.length }} patients
+    </span>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading">
+
+    <div class="empty-state" *ngIf="filteredPatients.length === 0">
+      <i class="fa-solid fa-users"></i>
+      <p>No patients found.</p>
+    </div>
+
+    <div class="data-card" *ngIf="filteredPatients.length > 0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Phone</th>
+              <th>Appointments</th>
+              <th>Status</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let patient of filteredPatients">
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-xs patient-av">
+                    {{ patient.name.charAt(0) }}
+                  </div>
+                  <div>
+                    <div style="font-weight:600;font-size:13px">
+                      {{ patient.name }}
+                    </div>
+                    <div class="text-muted" style="font-size:11px">
+                      {{ patient.email }}
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="text-muted small">{{ patient.phone }}</span>
+              </td>
+              <td>
+                <span class="apt-count-chip">
+                  <i class="fa-solid fa-calendar-check"></i>
+                  {{ patientAppointmentCounts[patient.id!] || 0 }}
+                </span>
+              </td>
+              <td>
+                <span class="badge"
+                      [class.badge-completed]="patient.active !== false"
+                      [class.badge-cancelled]="patient.active === false">
+                  <i class="fa-solid"
+                     [class.fa-circle-check]="patient.active !== false"
+                     [class.fa-circle-xmark]="patient.active === false">
+                  </i>
+                  {{ patient.active !== false ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <span class="text-muted small">
+                  {{ patient.createdAt | dateFormat }}
+                </span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn"
+                          [class.action-warn]="patient.active !== false"
+                          [class.action-confirm]="patient.active === false"
+                          (click)="toggleActive(patient)"
+                          [title]="patient.active !== false ? 'Deactivate' : 'Activate'">
+                    <i class="fa-solid"
+                       [class.fa-pause]="patient.active !== false"
+                       [class.fa-play]="patient.active === false">
+                    </i>
+                  </button>
+                  <button class="action-btn action-delete"
+                          (click)="deletePatient(patient.id!, patient.name)"
+                          title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        Showing <strong>{{ filteredPatients.length }}</strong>
+        of <strong>{{ patients.length }}</strong> patients
+      </div>
+    </div>
+  </div>
+</div>

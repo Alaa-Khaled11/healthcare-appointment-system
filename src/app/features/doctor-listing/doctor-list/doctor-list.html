@@ -1,0 +1,125 @@
+<div class="page-wrap">
+
+  <!-- Page Header -->
+  <div class="doctors-hero mb-4">
+    <div>
+      <h2 class="doctors-hero-title">Find Your Doctor</h2>
+      <p class="doctors-hero-sub">
+        Browse and search from our network of qualified specialists.
+      </p>
+    </div>
+    <div class="doctors-hero-icon">
+      <i class="fa-solid fa-user-doctor"></i>
+    </div>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="filter-card mb-4">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label">
+          <i class="fa-solid fa-magnifying-glass"></i> Search Doctor
+        </label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" class="form-control"
+       [(ngModel)]="search"
+       (input)="loadDoctors()"        
+       placeholder="Search by name...">
+
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">
+          <i class="fa-solid fa-stethoscope"></i> Specialization
+        </label>
+        <select class="form-select" [(ngModel)]="specialization">
+          <option value="">All Specializations</option>
+          <option *ngFor="let spec of specializations" [value]="spec">
+            {{ spec }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-fill" (click)="loadDoctors()">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+          <button class="btn-clear" (click)="clearFilters()">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading">
+
+    <div class="empty-state" *ngIf="doctors.length === 0">
+      <i class="fa-solid fa-user-doctor"></i>
+      <p>No doctors found. Try different search criteria.</p>
+    </div>
+
+    <!-- Results Count -->
+    <div class="results-count mb-3" *ngIf="doctors.length > 0">
+      <i class="fa-solid fa-circle-check"></i>
+      Found <strong>{{ doctors.length }}</strong> doctors
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"
+           *ngFor="let doctor of doctors; let i = index">
+        <div class="doctor-card fade-in-up"
+             [style.animation-delay]="(i * 0.07) + 's'">
+
+          <!-- Card Top -->
+          <div class="doc-card-top">
+            <div class="doc-avatar">{{ doctor.name.charAt(0) }}</div>
+            <div class="doc-rating-badge">
+              <i class="fa-solid fa-star"></i>
+              {{ doctor.rating }}
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="doc-card-body">
+            <h5 class="doc-name">{{ doctor.name }}</h5>
+
+            <span class="doc-spec-tag">
+              <i class="fa-solid fa-stethoscope"></i>
+              {{ doctor.specialization }}
+            </span>
+
+            <p class="doc-bio">{{ doctor.bio | slice:0:90 }}...</p>
+
+            <div class="doc-meta-row">
+              <div class="doc-meta-item">
+                <i class="fa-solid fa-briefcase-medical"></i>
+                {{ doctor.experience }} yrs
+              </div>
+              <div class="doc-meta-item">
+                <i class="fa-regular fa-comment"></i>
+                {{ doctor.reviewCount }} reviews
+              </div>
+            </div>
+
+            <div class="doc-card-actions">
+              <a [routerLink]="['/doctors', doctor.id]"
+                 class="btn-view-profile">
+                <i class="fa-solid fa-eye"></i> View Profile
+              </a>
+              <a [routerLink]="['/doctors', doctor.id, 'book']"
+                 class="btn-book-now">
+                <i class="fa-solid fa-calendar-plus"></i> Book
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

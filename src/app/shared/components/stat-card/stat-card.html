@@ -1,0 +1,12 @@
+<div class="stat-card-wrap" [ngClass]="colorClass" [class.is-clickable]="clickable" (click)="onClick()">
+  <div class="stat-card-body">
+    <div>
+      <p class="stat-label">{{ title }}</p>
+      <h2 class="stat-value">{{ value }}</h2>
+    </div>
+    <div class="stat-icon-wrap">
+      <i [class]="icon"></i>
+    </div>
+  </div>
+  <div class="stat-bar"></div>
+</div>

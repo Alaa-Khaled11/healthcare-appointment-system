@@ -1,0 +1,59 @@
+.stat-card-wrap {
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+  cursor: default;
+}
+
+.stat-card-wrap.is-clickable { cursor: pointer; }
+.stat-card-wrap:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+
+.stat-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: .85;
+  margin-bottom: .25rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+}
+
+.stat-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+
+.stat-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(255,255,255,.3);
+  border-radius: 0 0 16px 16px;
+}
+
+/* Color classes */
+.stat-blue    { background: linear-gradient(135deg,#2563eb,#3b82f6); color:#fff; }
+.stat-sky     { background: linear-gradient(135deg,#0ea5e9,#38bdf8); color:#fff; }
+.stat-green   { background: linear-gradient(135deg,#10b981,#34d399); color:#fff; }
+.stat-purple  { background: linear-gradient(135deg,#8b5cf6,#a78bfa); color:#fff; }
+.stat-emerald { background: linear-gradient(135deg,#059669,#10b981); color:#fff; }
+.stat-teal    { background: linear-gradient(135deg,#0d9488,#14b8a6); color:#fff; }
+.stat-mint    { background: linear-gradient(135deg,#06b6d4,#22d3ee); color:#fff; }

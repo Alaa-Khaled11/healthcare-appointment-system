@@ -1,0 +1,114 @@
+.page-wrap { padding: 2rem; }
+
+.page-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  background: white;
+  padding: .5rem;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  width: fit-content;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: all .18s;
+}
+.filter-tab:hover { background: #f1f5f9; color: #0f172a; }
+.filter-tab.active {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 2px 8px rgba(37,99,235,.3);
+}
+
+.tab-count {
+  background: rgba(255,255,255,.25);
+  color: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  padding: .1em .5em;
+  border-radius: 10px;
+}
+.filter-tab:not(.active) .tab-count {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.patient-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  transition: opacity .18s;
+}
+.patient-link:hover { opacity: .75; }
+
+.data-card {
+  background: white;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.table-date, .table-time {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+}
+.table-date i, .table-time i { color: #94a3b8; }
+
+.table-actions { display: flex; gap: .4rem; }
+
+.action-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .18s;
+}
+.action-confirm  { background: #d1fae5; color: #065f46; }
+.action-confirm:hover  { background: #10b981; color: white; }
+.action-complete { background: #dbeafe; color: #1e40af; }
+.action-complete:hover { background: #2563eb; color: white; }
+.action-cancel   { background: #fef3c7; color: #92400e; }
+.action-cancel:hover   { background: #f59e0b; color: white; }
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+.empty-state i {
+  font-size: 3.5rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+  display: block;
+}
+.empty-state p { font-size: 14px; color: #94a3b8; font-weight: 500; }

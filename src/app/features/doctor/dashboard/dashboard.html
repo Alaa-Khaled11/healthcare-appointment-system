@@ -1,0 +1,159 @@
+<div class="page-wrap">
+
+  <!-- Welcome Banner -->
+  <div class="welcome-banner mb-4">
+    <div class="wb-left">
+      <div class="wb-greeting">Good day, Doctor 👨‍⚕️</div>
+      <h2 class="wb-name">{{ doctorName }}</h2>
+      <p class="wb-sub">Here's your schedule overview for today.</p>
+    </div>
+    <div class="wb-illustration">
+      <i class="fa-solid fa-stethoscope"></i>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Total"
+        [value]="stats.total"
+        icon="fa-solid fa-calendar-days"
+        colorClass="stat-blue">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Pending"
+        [value]="stats.pending"
+        icon="fa-solid fa-clock"
+        colorClass="stat-mint">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Confirmed"
+        [value]="stats.confirmed"
+        icon="fa-solid fa-circle-check"
+        colorClass="stat-green">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card
+        title="Completed"
+        [value]="stats.completed"
+        icon="fa-solid fa-flag-checkered"
+        colorClass="stat-purple">
+      </app-stat-card>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Today's Appointments -->
+    <div class="col-lg-8">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-icon" style="background:#dbeafe;color:#2563eb">
+            <i class="fa-solid fa-calendar-day"></i>
+          </div>
+          <h5 class="dash-card-title">Upcoming Appointments</h5>
+          <a routerLink="/doctor/appointments" class="dash-card-link">
+            View All <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="empty-mini" *ngIf="upcomingAppointments.length === 0">
+          <i class="fa-solid fa-calendar-xmark"></i>
+          No upcoming appointments.
+        </div>
+
+        <div class="table-responsive"
+             *ngIf="upcomingAppointments.length > 0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let apt of upcomingAppointments">
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="avatar-xs">
+                      {{ (apt.patientName || 'P').charAt(0) }}
+                    </div>
+                    <a [routerLink]="['/doctor/patients', apt.patientId]"
+                       class="patient-link">
+                      {{ apt.patientName || 'Patient ' + apt.patientId }}
+                    </a>
+                  </div>
+                </td>
+                <td>
+                  <span class="table-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    {{ apt.date | dateFormat }}
+                  </span>
+                </td>
+                <td>
+                  <span class="table-time">
+                    <i class="fa-regular fa-clock"></i>
+                    {{ apt.timeSlot }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="apt.status | statusBadge">
+                    {{ apt.status | titlecase }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-lg-4">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-icon" style="background:#d1fae5;color:#059669">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h5 class="dash-card-title">Quick Actions</h5>
+        </div>
+
+        <div class="quick-actions-list">
+          <a routerLink="/doctor/appointments" class="qa-item">
+            <div class="qa-item-icon"
+                 style="background:#dbeafe;color:#2563eb">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <span>Manage Appointments</span>
+            <i class="fa-solid fa-chevron-right qa-chevron"></i>
+          </a>
+          <a routerLink="/doctor/prescriptions" class="qa-item">
+            <div class="qa-item-icon"
+                 style="background:#ede9fe;color:#7c3aed">
+              <i class="fa-solid fa-prescription-bottle-medical"></i>
+            </div>
+            <span>Prescriptions</span>
+            <i class="fa-solid fa-chevron-right qa-chevron"></i>
+          </a>
+          <a routerLink="/doctor/profile" class="qa-item">
+            <div class="qa-item-icon"
+                 style="background:#fef3c7;color:#92400e">
+              <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <span>Edit Profile</span>
+            <i class="fa-solid fa-chevron-right qa-chevron"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

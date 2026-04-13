@@ -1,0 +1,143 @@
+.page-wrap { padding: 2rem; }
+
+/* Profile Hero */
+.profile-hero {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.profile-hero-av {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid rgba(255,255,255,.3);
+  flex-shrink: 0;
+}
+
+.profile-hero-name {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+
+.profile-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.9);
+  font-size: 12px;
+  font-weight: 600;
+  padding: .3rem .85rem;
+  border-radius: 20px;
+}
+
+/* Form Card */
+.form-page-card {
+  background: white;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.form-page-header {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 1.25rem 1.75rem;
+  background: #f8fafc;
+  border-bottom: 1.5px solid #e2e8f0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.form-page-header i { color: #2563eb; }
+
+/* Reuse form-page-card body padding */
+form { padding: 1.75rem; }
+
+/* Input with icon */
+.input-with-icon {
+  position: relative;
+}
+.input-with-icon i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 13px;
+  z-index: 1;
+}
+.input-with-icon .form-control {
+  padding-left: 2.5rem;
+}
+
+/* Password section */
+.password-section {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid #e2e8f0;
+}
+
+.optional-tag {
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 600;
+  padding: .1em .55em;
+  border-radius: 8px;
+  margin-left: .4rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* Form Footer */
+.form-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 2rem;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 3px 10px rgba(37,99,235,.3);
+}
+.btn-save:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37,99,235,.4);
+}
+.btn-save:disabled { opacity: .7; cursor: not-allowed; }
+
+/* Alerts */
+.alert-modern {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .8rem 1.1rem;
+  border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+}
+.alert-modern.alert-success { background: #d1fae5; color: #065f46; }

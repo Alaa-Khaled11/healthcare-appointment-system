@@ -1,0 +1,194 @@
+<div class="page-wrap">
+
+  <div class="page-top mb-4">
+    <div>
+      <h2 class="page-title mb-1">Manage Doctors</h2>
+      <p class="text-muted small mb-0">
+        Add, edit, or remove doctors from the platform.
+      </p>
+    </div>
+    <button class="btn-add-new"
+            (click)="showForm = !showForm; editMode = false; doctorForm.reset()">
+      <i class="fa-solid"
+         [class.fa-plus]="!showForm"
+         [class.fa-xmark]="showForm"></i>
+      {{ showForm ? 'Cancel' : 'Add Doctor' }}
+    </button>
+  </div>
+
+  <div class="alert-modern alert-success mb-4" *ngIf="successMessage">
+    <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+  </div>
+
+  
+  <div class="form-card-wrap" *ngIf="showForm">
+    <div class="form-card-title">
+      <i [class]="editMode
+           ? 'fa-solid fa-pen-to-square'
+           : 'fa-solid fa-user-plus'">
+      </i>
+      {{ editMode ? 'Edit Doctor' : 'Add New Doctor' }}
+    </div>
+
+    <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control"
+                 formControlName="name" placeholder="Dr. John Doe">
+          <div class="field-error"
+               *ngIf="doctorForm.get('name')?.touched && doctorForm.get('name')?.invalid">
+            <i class="fa-solid fa-circle-xmark"></i> Name is required
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control"
+                 formControlName="email" placeholder="doctor@email.com">
+          <div class="field-error"
+               *ngIf="doctorForm.get('email')?.touched && doctorForm.get('email')?.invalid">
+            <i class="fa-solid fa-circle-xmark"></i> Valid email required
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control"
+                 formControlName="password"
+                 [placeholder]="editMode ? 'Leave blank to keep' : 'Password'">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Phone</label>
+          <input type="text" class="form-control"
+                 formControlName="phone" placeholder="01xxxxxxxxx">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Specialization</label>
+          <input type="text" class="form-control"
+                 formControlName="specialization" placeholder="e.g. Cardiology">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Experience (years)</label>
+          <input type="number" class="form-control" formControlName="experience">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Rating (0–5)</label>
+          <input type="number" step="0.1" class="form-control" formControlName="rating">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Review Count</label>
+          <input type="number" class="form-control" formControlName="reviewCount">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Bio</label>
+          <textarea class="form-control" formControlName="bio" rows="3"
+                    placeholder="Brief bio about the doctor..."></textarea>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary px-4" [disabled]="isSubmitting">
+          <i class="fa-solid"
+             [class.fa-floppy-disk]="!isSubmitting"
+             [class.fa-circle-notch]="isSubmitting"
+             [class.fa-spin]="isSubmitting"></i>
+          {{ isSubmitting ? 'Saving...' : (editMode ? 'Update Doctor' : 'Add Doctor') }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary"
+                (click)="resetForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading">
+
+    <div class="empty-state" *ngIf="doctors.length === 0">
+      <i class="fa-solid fa-user-doctor"></i>
+      <p>No doctors yet. Add your first doctor!</p>
+    </div>
+
+    <div class="data-card" *ngIf="doctors.length > 0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Specialization</th>
+              <th>Experience</th>
+              <th>Rating</th>
+              <th>Phone</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let doctor of doctors">
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-xs">{{ doctor.name.charAt(0) }}</div>
+                  <div>
+                    <div style="font-weight:600;font-size:13px">
+                      {{ doctor.name }}
+                    </div>
+                    <div class="text-muted" style="font-size:11px">
+                      {{ doctor.email }}
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge badge-confirmed">
+                  {{ doctor.specialization }}
+                </span>
+              </td>
+              <td>
+                <span class="text-muted small">{{ doctor.experience }} yrs</span>
+              </td>
+              <td>
+                <span class="rating-chip">
+                  <i class="fa-solid fa-star"></i>
+                  {{ doctor.rating }}
+                  <span class="text-muted">({{ doctor.reviewCount }})</span>
+                </span>
+              </td>
+              <td>
+                <span class="text-muted small">{{ doctor.phone }}</span>
+              </td>
+              <td>
+                <span class="text-muted small">
+                  {{ doctor.createdAt | dateFormat }}
+                </span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn action-edit"
+                          (click)="editDoctor(doctor)" title="Edit">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="action-btn action-delete"
+                          (click)="deleteDoctor(doctor.id!, doctor.name)"
+                          title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        Total <strong>{{ doctors.length }}</strong> doctors
+      </div>
+    </div>
+  </div>
+</div>

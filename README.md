@@ -1,59 +1,69 @@
-# HealthcareApp
+# 🏥 HealthCare Appointment System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.20.
+A modern **Healthcare Appointment System** built with **Angular** and **json-server** (mock REST API).  
+The system supports **role-based access** for **Patient**, **Doctor**, and **Admin** to manage appointments, medical records, and prescriptions.
 
-## Development server
+---
 
-To start a local development server, run:
+## ✨ Key Features
 
+### 🔐 Authentication (Simulated)
+- Register & Login (Patient / Doctor)
+- Role-based route protection using **Guards**
+- Fake token stored in `localStorage`
+- HTTP **Interceptor** attaches token to requests
+
+### 👤 Patient
+- Browse doctors list
+- Search & filter doctors by specialization/name
+- View doctor profile details
+- Book appointments using available time slots
+- View upcoming & past appointments
+- Cancel appointments
+- View medical records & prescriptions
+
+### 👨‍⚕️ Doctor
+- View daily and upcoming appointments
+- Accept / reject / complete appointments
+- View patient history
+- Create and manage prescriptions
+- Update profile and availability (if enabled)
+
+### 🛡️ Admin
+- Dashboard with key statistics (doctors, patients, appointments)
+- Manage doctors (add / edit / delete)
+- Manage patients (activate / deactivate / delete)
+- View and manage all appointments
+
+---
+
+## 🧩 Angular Concepts Demonstrated
+- Standalone Components
+- Routing
+- Guards (AuthGuard / RoleGuard)
+- Interceptors
+- Reactive Forms
+- Services + Dependency Injection
+- Pipes (Date formatting, Status badge, Search filter)
+- Component Communication (@Input / @Output)
+- Responsive UI with Bootstrap
+
+---
+
+## 🛠️ Tech Stack
+- **Angular**
+- **TypeScript**
+- **Bootstrap 5**
+- **json-server**
+- **RxJS**
+
+---
+
+## 📦 Installation & Run
+
+### 1) Clone the repository
 ```bash
-ng serve
-```
+git clone https://github.com/Alaa-Khaled11/healthcare-appointment-system.git
+cd healthcare-appointment-system
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

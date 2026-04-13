@@ -1,0 +1,145 @@
+<div class="page-wrap">
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading && patient">
+
+    <!-- Patient Header Card -->
+    <div class="patient-hero mb-4">
+      <div class="patient-hero-av">{{ patient.name.charAt(0) }}</div>
+      <div class="patient-hero-info">
+        <h3 class="patient-hero-name">{{ patient.name }}</h3>
+        <div class="patient-hero-meta">
+          <span><i class="fa-solid fa-envelope"></i> {{ patient.email }}</span>
+          <span><i class="fa-solid fa-phone"></i> {{ patient.phone }}</span>
+        </div>
+      </div>
+      <div class="patient-hero-stats">
+        <div class="ph-stat">
+          <span class="ph-stat-num">{{ appointments.length }}</span>
+          <span class="ph-stat-lbl">Appointments</span>
+        </div>
+        <div class="ph-stat">
+          <span class="ph-stat-num">{{ records.length }}</span>
+          <span class="ph-stat-lbl">Records</span>
+        </div>
+        <div class="ph-stat">
+          <span class="ph-stat-num">{{ prescriptions.length }}</span>
+          <span class="ph-stat-lbl">Prescriptions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Appointments -->
+      <div class="col-lg-6">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon" style="background:#dbeafe;color:#2563eb">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h5 class="info-card-title">
+              Appointments
+              <span class="count-badge">{{ appointments.length }}</span>
+            </h5>
+          </div>
+
+          <div class="empty-mini" *ngIf="appointments.length === 0">
+            <i class="fa-solid fa-calendar-xmark"></i> No appointments found.
+          </div>
+
+          <div class="apt-item" *ngFor="let apt of appointments">
+            <div class="apt-item-left">
+              <div class="apt-date">
+                <i class="fa-regular fa-calendar"></i>
+                {{ apt.date | dateFormat }}
+              </div>
+              <div class="apt-time">
+                <i class="fa-regular fa-clock"></i>
+                {{ apt.timeSlot }}
+              </div>
+              <div class="apt-note" *ngIf="apt.notes">{{ apt.notes }}</div>
+            </div>
+            <span class="badge" [ngClass]="apt.status | statusBadge">
+              {{ apt.status | titlecase }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Records -->
+      <div class="col-lg-6">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon" style="background:#d1fae5;color:#059669">
+              <i class="fa-solid fa-file-medical"></i>
+            </div>
+            <h5 class="info-card-title">
+              Medical Records
+              <span class="count-badge count-green">{{ records.length }}</span>
+            </h5>
+          </div>
+
+          <div class="empty-mini" *ngIf="records.length === 0">
+            <i class="fa-solid fa-folder-open"></i> No records found.
+          </div>
+
+          <div class="record-item" *ngFor="let rec of records">
+            <div class="record-diagnosis">{{ rec.diagnosis }}</div>
+            <div class="record-notes">{{ rec.notes }}</div>
+            <div class="record-date">
+              <i class="fa-regular fa-calendar"></i>
+              {{ rec.date | dateFormat }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prescriptions -->
+      <div class="col-12">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon" style="background:#ede9fe;color:#7c3aed">
+              <i class="fa-solid fa-prescription-bottle-medical"></i>
+            </div>
+            <h5 class="info-card-title">
+              Prescriptions
+              <span class="count-badge count-purple">{{ prescriptions.length }}</span>
+            </h5>
+          </div>
+
+          <div class="empty-mini" *ngIf="prescriptions.length === 0">
+            <i class="fa-solid fa-prescription"></i> No prescriptions found.
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6" *ngFor="let presc of prescriptions">
+              <div class="presc-card">
+                <div class="presc-header">
+                  <span class="presc-diagnosis">{{ presc.diagnosis }}</span>
+                  <span class="presc-date">{{ presc.createdAt | dateFormat }}</span>
+                </div>
+                <div class="med-list">
+                  <div class="med-item" *ngFor="let med of presc.medications">
+                    <div class="med-left">
+                      <i class="fa-solid fa-capsules"></i>
+                      <strong>{{ med.name }}</strong>
+                      <span class="med-dose">{{ med.dosage }}</span>
+                    </div>
+                    <div class="med-right">
+                      {{ med.frequency }} · {{ med.duration }}
+                    </div>
+                  </div>
+                </div>
+                <div class="presc-notes" *ngIf="presc.notes">
+                  <i class="fa-solid fa-note-sticky"></i> {{ presc.notes }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

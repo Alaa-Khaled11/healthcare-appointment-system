@@ -1,0 +1,112 @@
+<div class="page-wrap">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <!-- Profile Hero -->
+      <div class="profile-hero mb-4">
+        <div class="profile-hero-av">{{ userInitials }}</div>
+        <div>
+          <h3 class="profile-hero-name">{{ profileForm.value.name }}</h3>
+          <span class="profile-hero-badge">
+            <i class="fa-solid fa-user-doctor"></i>
+            Doctor · {{ profileForm.value.specialization || 'Specialization' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="form-page-card">
+        <div class="form-page-header">
+          <i class="fa-solid fa-pen-to-square"></i>
+          Edit Profile
+        </div>
+
+        <div class="alert-modern alert-success mb-4" *ngIf="successMessage">
+          <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+        </div>
+
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" class="form-control"
+                       formControlName="name">
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email Address</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" class="form-control"
+                       formControlName="email">
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Phone</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-phone"></i>
+                <input type="text" class="form-control"
+                       formControlName="phone">
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Specialization</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-stethoscope"></i>
+                <input type="text" class="form-control"
+                       formControlName="specialization">
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Experience (years)</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-briefcase-medical"></i>
+                <input type="number" class="form-control"
+                       formControlName="experience">
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Bio</label>
+              <textarea class="form-control" formControlName="bio"
+                        rows="3"
+                        placeholder="Write a brief description about yourself...">
+              </textarea>
+            </div>
+
+            <div class="col-12">
+              <div class="password-section">
+                <label class="form-label">
+                  <i class="fa-solid fa-lock"></i>
+                  New Password
+                  <span class="optional-tag">Optional</span>
+                </label>
+                <input type="password" class="form-control"
+                       formControlName="password"
+                       placeholder="Leave blank to keep current password">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn-save" [disabled]="isUpdating">
+              <i class="fa-solid"
+                 [class.fa-floppy-disk]="!isUpdating"
+                 [class.fa-circle-notch]="isUpdating"
+                 [class.fa-spin]="isUpdating"></i>
+              {{ isUpdating ? 'Saving...' : 'Save Changes' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

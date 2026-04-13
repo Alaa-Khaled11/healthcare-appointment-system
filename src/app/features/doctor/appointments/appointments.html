@@ -1,0 +1,127 @@
+<div class="page-wrap">
+
+  <div class="page-top mb-4">
+    <div>
+      <h2 class="page-title mb-1">My Appointments</h2>
+      <p class="text-muted small mb-0">
+        Manage all your patient appointments.
+      </p>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs mb-4">
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'all'"
+            (click)="filterBy('all')">
+      <i class="fa-solid fa-list"></i>
+      All
+      <span class="tab-count">{{ appointments.length }}</span>
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'pending'"
+            (click)="filterBy('pending')">
+      <i class="fa-solid fa-clock"></i>
+      Pending
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'confirmed'"
+            (click)="filterBy('confirmed')">
+      <i class="fa-solid fa-circle-check"></i>
+      Confirmed
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'completed'"
+            (click)="filterBy('completed')">
+      <i class="fa-solid fa-flag-checkered"></i>
+      Completed
+    </button>
+    <button class="filter-tab"
+            [class.active]="activeFilter === 'cancelled'"
+            (click)="filterBy('cancelled')">
+      <i class="fa-solid fa-xmark"></i>
+      Cancelled
+    </button>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading">
+    <div class="empty-state" *ngIf="filteredAppointments.length === 0">
+      <i class="fa-solid fa-calendar-xmark"></i>
+      <p>No appointments found.</p>
+    </div>
+
+    <div class="data-card" *ngIf="filteredAppointments.length > 0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Date</th>
+              <th>Time Slot</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let apt of filteredAppointments">
+              <td>
+                <a [routerLink]="['/doctor/patients', apt.patientId]"
+                   class="patient-link">
+                  <div class="avatar-xs">
+                    {{ (apt.patientName || 'P').charAt(0) }}
+                  </div>
+                  {{ apt.patientName || 'Patient ' + apt.patientId }}
+                </a>
+              </td>
+              <td>
+                <span class="table-date">
+                  <i class="fa-regular fa-calendar"></i>
+                  {{ apt.date | dateFormat }}
+                </span>
+              </td>
+              <td>
+                <span class="table-time">
+                  <i class="fa-regular fa-clock"></i>
+                  {{ apt.timeSlot }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="apt.status | statusBadge">
+                  {{ apt.status | titlecase }}
+                </span>
+              </td>
+              <td>
+                <span class="text-muted small">{{ apt.notes || '—' }}</span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button *ngIf="apt.status === 'pending'"
+                          class="action-btn action-confirm"
+                          (click)="updateStatus(apt.id!, 'confirmed')"
+                          title="Confirm">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  <button *ngIf="apt.status === 'confirmed'"
+                          class="action-btn action-complete"
+                          (click)="updateStatus(apt.id!, 'completed')"
+                          title="Complete">
+                    <i class="fa-solid fa-flag-checkered"></i>
+                  </button>
+                  <button *ngIf="apt.status !== 'cancelled' && apt.status !== 'completed'"
+                          class="action-btn action-cancel"
+                          (click)="updateStatus(apt.id!, 'cancelled')"
+                          title="Cancel">
+                    <i class="fa-solid fa-ban"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

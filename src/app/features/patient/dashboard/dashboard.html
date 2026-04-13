@@ -1,0 +1,181 @@
+<div class="page-wrap">
+
+  <!-- Welcome Banner -->
+  <div class="welcome-banner">
+    <div class="wb-left">
+      <div class="wb-greeting">Good day 👋</div>
+      <h2 class="wb-name">{{ userName }}</h2>
+      <p class="wb-sub">Here's an overview of your health journey.</p>
+      <a routerLink="/doctors" class="wb-cta">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Book Appointment
+      </a>
+    </div>
+    <div class="wb-illustration">
+      <i class="fa-solid fa-heart-pulse"></i>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3 col-6">
+      <app-stat-card title="Total" [value]="stats.total"
+        icon="fa-solid fa-calendar-days" colorClass="stat-blue">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card title="Pending" [value]="stats.pending"
+        icon="fa-solid fa-clock" colorClass="stat-mint">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card title="Confirmed" [value]="stats.confirmed"
+        icon="fa-solid fa-circle-check" colorClass="stat-green">
+      </app-stat-card>
+    </div>
+    <div class="col-md-3 col-6">
+      <app-stat-card title="Completed" [value]="stats.completed"
+        icon="fa-solid fa-flag-checkered" colorClass="stat-purple">
+      </app-stat-card>
+    </div>
+  </div>
+
+  <!-- ✅ الحل — شيل h-100 من الـ col -->
+  <div class="row g-4 align-items-start">
+
+    <!-- Upcoming Appointments -->
+    <div class="col-lg-8">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-icon" style="background:#dbeafe;color:#2563eb">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <h5 class="dash-card-title">Upcoming Appointments</h5>
+          <a routerLink="/patient/appointments" class="dash-card-link">
+            View All <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="empty-mini" *ngIf="upcomingAppointments.length === 0">
+          <i class="fa-solid fa-calendar-xmark"></i>
+          No upcoming appointments.
+          <a routerLink="/doctors" class="ms-1"
+             style="color:#2563eb;font-weight:600">Book one!</a>
+        </div>
+
+        <div class="table-responsive"
+             *ngIf="upcomingAppointments.length > 0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let apt of upcomingAppointments">
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="avatar-xs">
+                      {{ (apt.doctorName || 'D').charAt(0) }}
+                    </div>
+                    <span style="font-weight:600;font-size:13px">
+                      {{ apt.doctorName || 'Dr. ' + apt.doctorId }}
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <span class="table-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    {{ apt.date | dateFormat }}
+                  </span>
+                </td>
+                <td>
+                  <span class="table-time">
+                    <i class="fa-regular fa-clock"></i>
+                    {{ apt.timeSlot }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="apt.status | statusBadge">
+                    {{ apt.status | titlecase }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+
+      <!-- Quick Actions -->
+      <div class="dash-card mb-4">
+        <div class="dash-card-header">
+          <div class="dash-card-icon" style="background:#d1fae5;color:#059669">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h5 class="dash-card-title">Quick Actions</h5>
+        </div>
+        <div class="quick-actions-list">
+          <a routerLink="/doctors" class="qa-item">
+            <div class="qa-item-icon" style="background:#dbeafe;color:#2563eb">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <span>Find a Doctor</span>
+            <i class="fa-solid fa-chevron-right qa-chevron"></i>
+          </a>
+          <a routerLink="/patient/appointments" class="qa-item">
+            <div class="qa-item-icon" style="background:#ede9fe;color:#7c3aed">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <span>My Appointments</span>
+            <i class="fa-solid fa-chevron-right qa-chevron"></i>
+          </a>
+          <a routerLink="/patient/records" class="qa-item">
+            <div class="qa-item-icon" style="background:#d1fae5;color:#059669">
+              <i class="fa-solid fa-file-medical"></i>
+            </div>
+            <span>Medical Records</span>
+            <i class="fa-solid fa-chevron-right qa-chevron"></i>
+          </a>
+          <a routerLink="/patient/profile" class="qa-item">
+            <div class="qa-item-icon" style="background:#fef3c7;color:#92400e">
+              <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <span>Edit Profile</span>
+            <i class="fa-solid fa-chevron-right qa-chevron"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Top Doctors -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-card-icon" style="background:#fef3c7;color:#92400e">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h5 class="dash-card-title">Top Doctors</h5>
+        </div>
+        <div class="doc-mini-list">
+          <div class="doc-mini-item" *ngFor="let doc of doctors">
+            <div class="avatar-xs">{{ doc.name.charAt(0) }}</div>
+            <div class="doc-mini-info">
+              <div class="doc-mini-name">{{ doc.name }}</div>
+              <div class="doc-mini-spec">{{ doc.specialization }}</div>
+            </div>
+            <a [routerLink]="['/doctors', doc.id]" class="doc-mini-btn">
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

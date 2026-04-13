@@ -1,0 +1,227 @@
+<!-- Hero -->
+<section class="hero-wrap">
+  <div class="hero-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center g-5 min-vh-hero">
+
+      <!-- Left -->
+      <div class="col-lg-6 fade-in-up">
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-heart"></i>
+          #1 Trusted Healthcare Platform
+        </div>
+
+        <h1 class="hero-heading">
+          Your Health,<br>
+          Our <span class="heading-gradient">Priority</span>
+        </h1>
+
+        <p class="hero-desc">
+          Book appointments with top-rated doctors, manage your medical records,
+          and take full control of your health journey — all in one place.
+        </p>
+
+        <div class="hero-actions">
+          <a routerLink="/doctors" class="btn-hero-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> Find a Doctor
+          </a>
+          <a routerLink="/register" class="btn-hero-ghost">
+            Get Started Free <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num">50+</span>
+            <span class="stat-lbl">Doctors</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">1,000+</span>
+            <span class="stat-lbl">Patients</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">5,000+</span>
+            <span class="stat-lbl">Appointments</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Illustration -->
+      <div class="col-lg-6 text-center fade-in-up" style="animation-delay:.15s">
+        <div class="hero-illustration">
+          <div class="hero-circle-bg"></div>
+          <img src="https://cdn-icons-png.flaticon.com/512/2785/2785482.png"
+               alt="Healthcare" class="hero-img floating-anim">
+
+          <!-- Floating Cards -->
+          <div class="float-card float-card-left">
+            <div class="float-card-icon" style="background:#dbeafe;color:#2563eb">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <div class="float-card-title">Easy Booking</div>
+              <div class="float-card-sub">Instant confirmation</div>
+            </div>
+          </div>
+
+          <div class="float-card float-card-right">
+            <div class="float-card-icon" style="background:#d1fae5;color:#059669">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <div>
+              <div class="float-card-title">50+ Doctors</div>
+              <div class="float-card-sub">All specialties</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section-padding features-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Why HealthCare?</span>
+      <h2 class="section-title">Everything you need, in one place</h2>
+      <p class="section-sub">A complete healthcare platform designed to make your experience simple and seamless.</p>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-4 fade-in-up">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#dbeafe;color:#2563eb">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <h5 class="feature-title">Easy Booking</h5>
+          <p class="feature-desc">
+            Book appointments with top doctors in just a few clicks.
+            Choose from available time slots that fit your schedule.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 fade-in-up" style="animation-delay:.1s">
+        <div class="feature-card feature-card-active">
+          <div class="feature-icon" style="background:rgba(255,255,255,.2);color:white">
+            <i class="fa-solid fa-file-medical"></i>
+          </div>
+          <h5 class="feature-title" style="color:white">Medical Records</h5>
+          <p class="feature-desc" style="color:rgba(255,255,255,.8)">
+            Access your complete medical history, prescriptions, and
+            test results anytime, anywhere in one secure place.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 fade-in-up" style="animation-delay:.2s">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#d1fae5;color:#059669">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h5 class="feature-title">Expert Doctors</h5>
+          <p class="feature-desc">
+            Connect with qualified doctors from various specialties.
+            Read reviews and ratings before booking.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Top Doctors -->
+<section class="section-padding top-doctors-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Our Team</span>
+      <h2 class="section-title">Top Rated Doctors</h2>
+      <p class="section-sub">Meet our highly qualified and experienced medical professionals.</p>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-4" *ngFor="let doctor of topDoctors; let i = index">
+        <div class="doctor-home-card fade-in-up" [style.animation-delay]="(i*0.1)+'s'">
+
+          <div class="doc-card-top">
+            <div class="doc-avatar-lg">{{ doctor.name.charAt(0) }}</div>
+            <div class="doc-badge-rating">
+              <i class="fa-solid fa-star" style="color:#f59e0b"></i>
+              {{ doctor.rating }}
+            </div>
+          </div>
+
+          <div class="doc-card-body">
+            <h5 class="doc-name">{{ doctor.name }}</h5>
+            <span class="doc-spec-tag">
+              <i class="fa-solid fa-stethoscope"></i>
+              {{ doctor.specialization }}
+            </span>
+            <p class="doc-bio">{{ doctor.bio | slice:0:80 }}...</p>
+
+            <div class="doc-meta">
+              <div class="doc-meta-item">
+                <i class="fa-solid fa-briefcase-medical"></i>
+                {{ doctor.experience }} yrs exp
+              </div>
+              <div class="doc-meta-item">
+                <i class="fa-regular fa-comment"></i>
+                {{ doctor.reviewCount }} reviews
+              </div>
+            </div>
+
+            <a [routerLink]="['/doctors', doctor.id]" class="doc-profile-btn">
+              View Profile <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a routerLink="/doctors" class="btn-all-doctors">
+        <i class="fa-solid fa-users-viewfinder"></i>
+        View All Doctors
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-blob-1"></div>
+    <div class="cta-blob-2"></div>
+    <div class="container position-relative">
+      <div class="row justify-content-center">
+        <div class="col-lg-7 text-center">
+          <div class="cta-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <h2 class="cta-title">Ready to take control of your health?</h2>
+          <p class="cta-sub">
+            Join thousands of patients who trust HealthCare for their medical needs.
+          </p>
+          <div class="cta-actions">
+            <a routerLink="/register" class="btn-cta-primary">
+              <i class="fa-solid fa-user-plus"></i> Create Free Account
+            </a>
+            <a routerLink="/login" class="btn-cta-ghost">
+              <i class="fa-solid fa-right-to-bracket"></i> Sign In
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

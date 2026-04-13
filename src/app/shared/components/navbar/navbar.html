@@ -1,0 +1,133 @@
+<nav class="app-navbar">
+  <div class="container-fluid px-4">
+    <div class="navbar-inner">
+
+      <!-- Logo -->
+      <a class="nav-logo" routerLink="/">
+        <div class="logo-icon-wrap">
+          <i class="fa-solid fa-stethoscope"></i>
+        </div>
+        <span class="logo-text">Health<strong>Care</strong></span>
+      </a>
+
+      <!-- Center Links -->
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <a routerLink="/" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}">
+            <i class="fa-solid fa-house"></i> Home
+          </a>
+        </li>
+        <li>
+          <a routerLink="/doctors" routerLinkActive="active">
+            <i class="fa-solid fa-user-doctor"></i> Doctors
+          </a>
+        </li>
+
+        <!-- Patient -->
+        <ng-container *ngIf="currentUser?.role === 'patient'">
+          <li>
+            <a routerLink="/patient/dashboard" routerLinkActive="active">
+              <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a routerLink="/patient/appointments" routerLinkActive="active">
+              <i class="fa-solid fa-calendar-check"></i> Appointments
+            </a>
+          </li>
+          <li>
+            <a routerLink="/patient/records" routerLinkActive="active">
+              <i class="fa-solid fa-file-medical"></i> Records
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Doctor -->
+        <ng-container *ngIf="currentUser?.role === 'doctor'">
+          <li>
+            <a routerLink="/doctor/dashboard" routerLinkActive="active">
+              <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a routerLink="/doctor/appointments" routerLinkActive="active">
+              <i class="fa-solid fa-calendar-check"></i> Appointments
+            </a>
+          </li>
+          <li>
+            <a routerLink="/doctor/prescriptions" routerLinkActive="active">
+              <i class="fa-solid fa-prescription-bottle-medical"></i> Prescriptions
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Admin -->
+        <ng-container *ngIf="currentUser?.role === 'admin'">
+          <li>
+            <a routerLink="/admin/dashboard" routerLinkActive="active">
+              <i class="fa-solid fa-gauge-high"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/doctors" routerLinkActive="active">
+              <i class="fa-solid fa-user-doctor"></i> Doctors
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/patients" routerLinkActive="active">
+              <i class="fa-solid fa-users"></i> Patients
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/appointments" routerLinkActive="active">
+              <i class="fa-solid fa-calendar-days"></i> Appointments
+            </a>
+          </li>
+        </ng-container>
+      </ul>
+
+      <!-- Right Actions -->
+      <div class="nav-actions">
+
+        <!-- Not Logged In -->
+        <ng-container *ngIf="!currentUser">
+          <a routerLink="/login" class="btn-nav-ghost">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </a>
+          <a routerLink="/register" class="btn-nav-primary">
+            <i class="fa-solid fa-user-plus"></i> Register
+          </a>
+        </ng-container>
+
+        <!-- Logged In -->
+        <ng-container *ngIf="currentUser">
+          <a [routerLink]="getProfileLink()" class="nav-profile-link">
+            <i class="fa-solid fa-gear"></i>
+          </a>
+
+          <div class="nav-user-pill">
+            <div class="user-av">{{ userInitials }}</div>
+            <div class="user-info d-none d-md-block">
+              <span class="user-name">{{ currentUser.name }}</span>
+              <span class="user-role role-{{ currentUser.role }}">
+                {{ currentUser.role | titlecase }}
+              </span>
+            </div>
+          </div>
+
+          <button class="btn-nav-logout" (click)="logout()" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </ng-container>
+
+        <!-- Mobile Toggle -->
+        <button class="nav-toggle" data-bs-toggle="collapse"
+                data-bs-target="#navLinks" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>

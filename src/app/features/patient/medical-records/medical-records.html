@@ -1,0 +1,78 @@
+<div class="container section-padding">
+  <h2 class="page-title">📋 Medical Records & Prescriptions</h2>
+
+  <!-- Tabs -->
+  <div class="d-flex gap-2 mb-4">
+    <button class="btn" [class]="activeTab === 'records' ? 'btn-success' : 'btn-outline-success'"
+            (click)="activeTab = 'records'">📋 Medical Records</button>
+    <button class="btn" [class]="activeTab === 'prescriptions' ? 'btn-success' : 'btn-outline-success'"
+            (click)="activeTab = 'prescriptions'">💊 Prescriptions</button>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <!-- Medical Records Tab -->
+  <div *ngIf="!isLoading && activeTab === 'records'">
+    <div *ngIf="records.length === 0" class="alert alert-info border-0 text-center">
+      No medical records found yet.
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6" *ngFor="let record of records">
+        <div class="card record-card p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h5 class="fw-bold text-success mb-0">{{ record.diagnosis }}</h5>
+            <span class="badge badge-confirmed">{{ record.date | dateFormat }}</span>
+          </div>
+          <p class="text-muted mb-3">{{ record.notes }}</p>
+          
+          <div class="record-meta">
+            <span>🏥 Doctor ID: {{ record.doctorId }}</span>
+            <span>📅 {{ record.date | dateFormat }}</span>
+          </div>
+
+          <!-- Prescription Info -->
+          <div *ngIf="getPrescriptionForRecord(record.prescriptionId)" class="prescription-box mt-3">
+            <h6 class="fw-bold text-success mb-2">💊 Prescription</h6>
+            <div *ngFor="let med of getPrescriptionForRecord(record.prescriptionId)!.medications"
+                 class="med-item">
+              <strong>{{ med.name }}</strong> - {{ med.dosage }}
+              <br><small class="text-muted">{{ med.frequency }} for {{ med.duration }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prescriptions Tab -->
+  <div *ngIf="!isLoading && activeTab === 'prescriptions'">
+    <div *ngIf="prescriptions.length === 0" class="alert alert-info border-0 text-center">
+      No prescriptions found yet.
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6" *ngFor="let prescription of prescriptions">
+        <div class="card prescription-card p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h5 class="fw-bold text-success mb-0">{{ prescription.diagnosis }}</h5>
+            <span class="badge badge-completed">{{ prescription.createdAt | dateFormat }}</span>
+          </div>
+          
+          <div *ngIf="prescription.notes" class="mb-3">
+            <p class="text-muted small">📝 {{ prescription.notes }}</p>
+          </div>
+
+          <h6 class="fw-bold mb-2">💊 Medications:</h6>
+          <div *ngFor="let med of prescription.medications" class="med-item">
+            <div class="d-flex justify-content-between">
+              <strong>{{ med.name }}</strong>
+              <span class="badge bg-light text-dark">{{ med.dosage }}</span>
+            </div>
+            <small class="text-muted">{{ med.frequency }} • {{ med.duration }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

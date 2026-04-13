@@ -1,0 +1,99 @@
+<section class="auth-section">
+  <div class="auth-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-screen">
+      <div class="col-md-9 col-lg-5">
+
+        <div class="auth-card fade-in-up">
+
+          <!-- Card Header -->
+          <div class="auth-card-header">
+            <div class="auth-logo">
+              <i class="fa-solid fa-stethoscope"></i>
+            </div>
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to your HealthCare account</p>
+          </div>
+
+          <!-- Card Body -->
+          <div class="auth-card-body">
+
+            <div class="alert-modern alert-danger" *ngIf="errorMessage">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ errorMessage }}
+            </div>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+              <div class="field-group">
+                <label class="field-label">
+                  <i class="fa-solid fa-envelope"></i> Email Address
+                </label>
+                <input type="email" class="field-input" formControlName="email"
+                       placeholder="you@example.com">
+                <div class="field-error"
+                     *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                  <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</span>
+                  <span *ngIf="loginForm.get('email')?.errors?.['email']">Enter a valid email</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">
+                  <i class="fa-solid fa-lock"></i> Password
+                </label>
+                <input type="password" class="field-input" formControlName="password"
+                       placeholder="Min 6 characters">
+                <div class="field-error"
+                     *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                  <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+                  <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Min 6 characters</span>
+                </div>
+              </div>
+
+              <button class="btn-auth" type="submit" [disabled]="isSubmitting">
+                <span *ngIf="!isSubmitting">
+                  <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </span>
+                <span *ngIf="isSubmitting">
+                  <i class="fa-solid fa-circle-notch fa-spin"></i> Signing in...
+                </span>
+              </button>
+            </form>
+
+            <!-- Demo Logins -->
+            <div class="demo-section">
+              <div class="demo-label">
+                <span>Quick Demo Access</span>
+              </div>
+              <div class="demo-btns">
+                <button class="demo-btn demo-admin" (click)="demoLogin('admin')">
+                  <i class="fa-solid fa-shield-halved"></i> Admin
+                </button>
+                <button class="demo-btn demo-doctor" (click)="demoLogin('doctor')">
+                  <i class="fa-solid fa-user-doctor"></i> Doctor
+                </button>
+                <button class="demo-btn demo-patient" (click)="demoLogin('patient')">
+                  <i class="fa-solid fa-user"></i> Patient
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-footer-link">
+              Don't have an account?
+              <a routerLink="/register">Create account <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

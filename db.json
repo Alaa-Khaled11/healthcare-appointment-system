@@ -1,0 +1,473 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin User",
+      "email": "admin@health.com",
+      "password": "admin123",
+      "phone": "01000000000",
+      "role": "admin",
+      "avatar": "",
+      "createdAt": "2026-01-01",
+      "active": true
+    },
+    {
+      "id": "2",
+      "name": "Dr. Ahmed Hassan",
+      "email": "ahmed@doctor.com",
+      "password": "doctor123",
+      "phone": "01011111111",
+      "role": "doctor",
+      "specialization": "Cardiology",
+      "experience": 10,
+      "bio": "Experienced cardiologist with 10 years in heart care. Specialized in heart surgery and preventive cardiology.",
+      "availableSlots": [
+        {
+          "day": "Sunday",
+          "startTime": "09:00",
+          "endTime": "09:30",
+          "isBooked": false
+        },
+        {
+          "day": "Sunday",
+          "startTime": "09:30",
+          "endTime": "10:00",
+          "isBooked": false
+        },
+        {
+          "day": "Sunday",
+          "startTime": "10:00",
+          "endTime": "10:30",
+          "isBooked": true
+        },
+        {
+          "day": "Tuesday",
+          "startTime": "14:00",
+          "endTime": "14:30",
+          "isBooked": false
+        },
+        {
+          "day": "Tuesday",
+          "startTime": "14:30",
+          "endTime": "15:00",
+          "isBooked": false
+        },
+        {
+          "day": "Thursday",
+          "startTime": "11:00",
+          "endTime": "11:30",
+          "isBooked": false
+        }
+      ],
+      "rating": 4.8,
+      "reviewCount": 120,
+      "createdAt": "2026-01-15",
+      "active": true
+    },
+    {
+      "id": "3",
+      "name": "Dr. Sara Mohamed",
+      "email": "sara@doctor.com",
+      "password": "doctor123",
+      "phone": "01022222222",
+      "role": "doctor",
+      "specialization": "Dermatology",
+      "experience": 7,
+      "bio": "Skin care specialist focused on treating acne, eczema, and cosmetic dermatology.",
+      "availableSlots": [
+        {
+          "day": "Monday",
+          "startTime": "10:00",
+          "endTime": "10:30",
+          "isBooked": false
+        },
+        {
+          "day": "Monday",
+          "startTime": "10:30",
+          "endTime": "11:00",
+          "isBooked": false
+        },
+        {
+          "day": "Wednesday",
+          "startTime": "13:00",
+          "endTime": "13:30",
+          "isBooked": false
+        },
+        {
+          "day": "Thursday",
+          "startTime": "15:00",
+          "endTime": "15:30",
+          "isBooked": false
+        }
+      ],
+      "rating": 4.5,
+      "reviewCount": 85,
+      "createdAt": "2026-02-01",
+      "active": true
+    },
+    {
+      "id": "6",
+      "name": "Dr. Omar Khaled",
+      "email": "omar@doctor.com",
+      "password": "doctor123",
+      "phone": "01055555555",
+      "role": "doctor",
+      "specialization": "Pediatrics",
+      "experience": 5,
+      "bio": "Pediatrician specializing in child healthcare and vaccinations.",
+      "availableSlots": [
+        {
+          "day": "Monday",
+          "startTime": "08:00",
+          "endTime": "08:30",
+          "isBooked": false
+        },
+        {
+          "day": "Monday",
+          "startTime": "08:30",
+          "endTime": "09:00",
+          "isBooked": false
+        },
+        {
+          "day": "Wednesday",
+          "startTime": "11:00",
+          "endTime": "11:30",
+          "isBooked": false
+        }
+      ],
+      "rating": 4.7,
+      "reviewCount": 95,
+      "createdAt": "2026-02-15",
+      "active": true
+    },
+    {
+      "id": "7",
+      "name": "Dr. Mona Adel",
+      "email": "mona@doctor.com",
+      "password": "doctor123",
+      "phone": "01066666666",
+      "role": "doctor",
+      "specialization": "Orthopedics",
+      "experience": 12,
+      "bio": "Orthopedic surgeon with expertise in joint replacement and sports injuries.",
+      "availableSlots": [
+        {
+          "day": "Sunday",
+          "startTime": "08:00",
+          "endTime": "08:30",
+          "isBooked": false
+        },
+        {
+          "day": "Tuesday",
+          "startTime": "10:00",
+          "endTime": "10:30",
+          "isBooked": false
+        },
+        {
+          "day": "Thursday",
+          "startTime": "14:00",
+          "endTime": "14:30",
+          "isBooked": false
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 200,
+      "createdAt": "2026-01-20",
+      "active": true
+    },
+    {
+      "id": "4",
+      "name": "Mohamed Ali",
+      "email": "mohamed@patient.com",
+      "password": "patient123",
+      "phone": "01033333333",
+      "role": "patient",
+      "createdAt": "2026-03-01",
+      "active": true
+    },
+    {
+      "id": "5",
+      "name": "Fatma Ibrahim",
+      "email": "fatma@patient.com",
+      "password": "patient123",
+      "phone": "01044444444",
+      "role": "patient",
+      "createdAt": "2026-03-10",
+      "active": true
+    },
+    {
+      "name": "Alaa Khaled",
+      "email": "alaa@gmail.com",
+      "password": "123456",
+      "phone": "01112504483",
+      "role": "doctor",
+      "createdAt": "2026-04-12",
+      "active": true,
+      "id": "Sj7_Zv6eksY"
+    },
+    {
+      "name": "Alaa Khaled",
+      "email": "alaa@gmail.com",
+      "password": "123456",
+      "phone": "01112504483",
+      "role": "patient",
+      "createdAt": "2026-04-12",
+      "active": true,
+      "id": "5bN2wKfXaq0"
+    },
+    {
+      "name": "ahmed",
+      "email": "ahmed@gmail.com",
+      "password": "123456",
+      "phone": "01222600926",
+      "role": "patient",
+      "createdAt": "2026-04-12",
+      "active": true,
+      "id": "G0Vf-7wNtsY"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "1",
+      "patientId": "4",
+      "doctorId": "2",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Ahmed Hassan",
+      "date": "2026-04-10",
+      "timeSlot": "09:00 - 09:30",
+      "status": "completed",
+      "notes": "Regular checkup",
+      "createdAt": "2026-03-25"
+    },
+    {
+      "id": "2",
+      "patientId": "5",
+      "doctorId": "3",
+      "patientName": "Fatma Ibrahim",
+      "doctorName": "Dr. Sara Mohamed",
+      "date": "2026-04-12",
+      "timeSlot": "10:00 - 10:30",
+      "status": "pending",
+      "notes": "Skin rash consultation",
+      "createdAt": "2026-03-28"
+    },
+    {
+      "id": "3",
+      "patientId": "4",
+      "doctorId": "3",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Sara Mohamed",
+      "date": "2026-04-15",
+      "timeSlot": "13:00 - 13:30",
+      "status": "completed",
+      "notes": "Follow-up visit",
+      "createdAt": "2026-04-01"
+    },
+    {
+      "id": "4",
+      "patientId": "5",
+      "doctorId": "6",
+      "patientName": "Fatma Ibrahim",
+      "doctorName": "Dr. Omar Khaled",
+      "date": "2026-04-18",
+      "timeSlot": "08:00 - 08:30",
+      "status": "pending",
+      "notes": "Child vaccination",
+      "createdAt": "2026-04-05"
+    },
+    {
+      "id": "5",
+      "patientId": "4",
+      "doctorId": "7",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Mona Adel",
+      "date": "2026-04-20",
+      "timeSlot": "14:00 - 14:30",
+      "status": "confirmed",
+      "notes": "Knee pain consultation",
+      "createdAt": "2026-04-08"
+    },
+    {
+      "patientId": "G0Vf-7wNtsY",
+      "doctorId": "2",
+      "patientName": "ahmed",
+      "doctorName": "Dr. Ahmed Hassan",
+      "date": "2026-04-23",
+      "timeSlot": "09:00 - 09:30",
+      "status": "cancelled",
+      "notes": "",
+      "createdAt": "2026-04-12",
+      "id": "6qV6Gk_rYKE"
+    },
+    {
+      "patientId": "G0Vf-7wNtsY",
+      "doctorId": "3",
+      "patientName": "ahmed",
+      "doctorName": "Dr. Sara Mohamed",
+      "date": "2026-04-20",
+      "timeSlot": "10:00 - 10:30",
+      "status": "completed",
+      "notes": "",
+      "createdAt": "2026-04-12",
+      "id": "Y5nDGJ3toNg"
+    },
+    {
+      "patientId": "4",
+      "doctorId": "3",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Sara Mohamed",
+      "date": "2026-05-01",
+      "timeSlot": "10:30 - 11:00",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-04-13",
+      "id": "dkeRVT1gZhw"
+    },
+    {
+      "patientId": "4",
+      "doctorId": "3",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Sara Mohamed",
+      "date": "2026-05-01",
+      "timeSlot": "13:00 - 13:30",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-04-13",
+      "id": "vrO2cqvRaP8"
+    },
+    {
+      "patientId": "4",
+      "doctorId": "2",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Ahmed Hassan",
+      "date": "2026-05-01",
+      "timeSlot": "09:00 - 09:30",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-04-13",
+      "id": "tbcf31HQndk"
+    },
+    {
+      "patientId": "4",
+      "doctorId": "2",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Ahmed Hassan",
+      "date": "2026-04-16",
+      "timeSlot": "14:00 - 14:30",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-04-13",
+      "id": "r632lPEuIuE"
+    },
+    {
+      "patientId": "4",
+      "doctorId": "2",
+      "patientName": "Mohamed Ali",
+      "doctorName": "Dr. Ahmed Hassan",
+      "date": "2026-04-27",
+      "timeSlot": "09:00 - 09:30",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-04-13",
+      "id": "VRNKIdhb048"
+    },
+    {
+      "patientId": "G0Vf-7wNtsY",
+      "doctorId": "3",
+      "patientName": "ahmed",
+      "doctorName": "Dr. Sara Mohamed",
+      "date": "2026-05-01",
+      "timeSlot": "13:00 - 13:30",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-04-13",
+      "id": "g5svLJS8Qqk"
+    },
+    {
+      "patientId": "G0Vf-7wNtsY",
+      "doctorId": "7",
+      "patientName": "ahmed",
+      "doctorName": "Dr. Mona Adel",
+      "date": "2026-04-28",
+      "timeSlot": "14:00 - 14:30",
+      "status": "pending",
+      "notes": "",
+      "createdAt": "2026-04-13",
+      "id": "ZptCMpKG7h8"
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "1",
+      "appointmentId": "1",
+      "patientId": "4",
+      "doctorId": "2",
+      "medications": [
+        {
+          "name": "Aspirin",
+          "dosage": "100mg",
+          "frequency": "Once daily",
+          "duration": "30 days"
+        },
+        {
+          "name": "Lisinopril",
+          "dosage": "10mg",
+          "frequency": "Once daily",
+          "duration": "30 days"
+        }
+      ],
+      "diagnosis": "Mild hypertension",
+      "notes": "Monitor blood pressure weekly. Reduce salt intake.",
+      "createdAt": "2026-04-10"
+    },
+    {
+      "id": "2",
+      "appointmentId": "3",
+      "patientId": "4",
+      "doctorId": "3",
+      "medications": [
+        {
+          "name": "Hydrocortisone cream",
+          "dosage": "1%",
+          "frequency": "Apply twice daily",
+          "duration": "14 days"
+        }
+      ],
+      "diagnosis": "Contact dermatitis",
+      "notes": "Avoid allergens. Use gentle soap.",
+      "createdAt": "2026-04-15"
+    }
+  ],
+  "medicalRecords": [
+    {
+      "id": "1",
+      "patientId": "4",
+      "doctorId": "2",
+      "appointmentId": "1",
+      "prescriptionId": "1",
+      "diagnosis": "Mild hypertension",
+      "notes": "Patient advised to reduce salt intake and exercise regularly. Blood pressure: 140/90 mmHg.",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "2",
+      "patientId": "4",
+      "doctorId": "3",
+      "appointmentId": "3",
+      "prescriptionId": "2",
+      "diagnosis": "Contact dermatitis",
+      "notes": "Skin rash on arms. No history of allergies. Recommended hypoallergenic products.",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "3",
+      "patientId": "5",
+      "doctorId": "3",
+      "appointmentId": "2",
+      "diagnosis": "Acne vulgaris",
+      "notes": "Moderate acne on face. Recommended skincare routine and prescribed topical treatment.",
+      "date": "2026-04-12"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
